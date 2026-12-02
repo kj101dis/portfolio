@@ -1,36 +1,118 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Personal Hub
 
-## Getting Started
+A clean, minimal personal site and portfolio built with Next.js (App Router), TypeScript, and Tailwind CSS. It includes a contact form powered by Resend, light and dark mode, and SEO basics. It's ready to deploy on Vercel with zero config.
 
-First, run the development server:
+## Edit your content
+
+Everything personal lives in `/data`:
+
+| File | What it holds |
+| --- | --- |
+| `data/site.ts` | Name, tagline, intro, bio, location, skills, photo |
+| `data/projects.ts` | Project cards (name, description, tech, link or `null` for "Soon") |
+| `data/links.ts` | Social and other links (used in the Links section and footer) |
+
+Other things you might change:
+
+- **Photo:** put a square image at `public/profile.jpg` and set `photo: "/profile.jpg"` in `data/site.ts`. It's rendered with `next/image`.
+- **Accent color:** edit `--accent`, `--accent-hover`, and `--accent-fg` in `app/globals.css` (one set for light mode, one for dark). Also update the hex color in `app/icon.svg`, `app/apple-icon.tsx`, and `app/opengraph-image.tsx`.
+- **Social preview image:** generated automatically from your name and tagline by `app/opengraph-image.tsx`.
+
+## Run locally
+
+Requires Node.js 20.9 or later (22+ recommended).
+
+```bash
+npm install
+```
+
+```bash
+cp .env.example .env.local
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. The site works without env vars. Only the contact form needs them, and without them it shows a friendly "not configured" message.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Before deploying, check that the production build passes:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+## Get a Resend API key
 
-To learn more about Next.js, take a look at the following resources:
+1. Sign up at [resend.com](https://resend.com) (the free tier is plenty for a contact form).
+2. Go to **API Keys** → **Create API Key**. Choose "Sending access" and copy the key (it starts with `re_`).
+3. Put it in `.env.local` as `RESEND_API_KEY`, and set `CONTACT_TO_EMAIL` to the address that should receive messages.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**About the sender address:** until you verify a domain, Resend only lets you send from `onboarding@resend.dev` **to the email address you signed up with**. So, for a quick start, set `CONTACT_TO_EMAIL` to your Resend account email. To send to any address, or from your own domain:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. In Resend, go to **Domains** → **Add Domain** and add the DNS records it shows at your DNS provider (or in Vercel, if Vercel manages your domain).
+2. Once it's verified, set `CONTACT_FROM_EMAIL="Portfolio <hello@yourdomain.com>"`.
 
-## Deploy on Vercel
+Each message arrives with **Reply-To** set to the sender's email, so you can just hit reply.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy to Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Push to GitHub**
+
+   ```bash
+   git add -A && git commit -m "Initial site"
+   ```
+
+   Create an empty repository on GitHub, then:
+
+   ```bash
+   git remote add origin https://github.com/<you>/<repo>.git
+   ```
+
+   ```bash
+   git push -u origin main
+   ```
+
+2. **Import into Vercel:** go to [vercel.com/new](https://vercel.com/new), sign in with GitHub, and pick the repository. Vercel detects Next.js automatically, so leave the build settings as they are.
+
+3. **Add environment variables:** in the import screen (or later under **Project → Settings → Environment Variables**), add:
+   - `RESEND_API_KEY`
+   - `CONTACT_TO_EMAIL`
+   - optional: `CONTACT_FROM_EMAIL`, `NEXT_PUBLIC_SITE_URL`
+
+   If you add or change variables after the first deploy, redeploy for them to take effect (**Deployments → ⋯ → Redeploy**).
+
+4. **Deploy:** click **Deploy**. Every later push to `main` deploys to production automatically, and pushes to other branches get preview URLs.
+
+5. **Turn on Analytics:** in the project, open the **Analytics** tab and click **Enable**. The `<Analytics />` component is already in `app/layout.tsx`. (Locally you'll see a harmless 404 for `/_vercel/insights/script.js`. That script only exists on Vercel.)
+
+## Add a custom domain
+
+1. In Vercel, go to **Project → Settings → Domains** and enter your domain (e.g. `yourname.com`). Add `www.yourname.com` too, and let Vercel redirect one to the other.
+2. Vercel shows the DNS records to add at your registrar. Usually that's an **A** record for the apex domain and a **CNAME** for `www`. Or you can point your nameservers to Vercel to let it manage DNS. You can also buy a domain directly in Vercel.
+3. Wait for the domain to show **Valid Configuration**. HTTPS certificates are issued automatically.
+4. Set `NEXT_PUBLIC_SITE_URL=https://yourname.com` in your environment variables and redeploy, so the sitemap, canonical URL, and Open Graph tags use your domain.
+
+## Project structure
+
+```
+app/
+  actions/contact.ts     Server Action: validates with zod, sends via Resend
+  layout.tsx             Fonts, metadata, theme script, header/footer, Analytics
+  page.tsx               Home, About, Projects, Links, Contact sections
+  not-found.tsx          404 page
+  sitemap.ts, robots.ts  sitemap.xml and robots.txt
+  opengraph-image.tsx    Generated social preview image
+  icon.svg, apple-icon.tsx
+components/              Header (nav + mobile menu), theme toggle, contact form, etc.
+data/                    ← your content
+lib/contact-schema.ts    zod schema shared by client and server
+```
+
+## Notes on a few decisions
+
+- **Single page with anchored sections.** The sticky nav smooth-scrolls to each section (motion is disabled if the visitor prefers reduced motion).
+- **Theme:** a tiny inline script applies the saved or system theme before first paint, so there's no flash. The toggle saves an explicit choice to `localStorage`.
+- **Contact form:** uses a Server Action, so it works even before JavaScript loads. The same zod schema validates on the client (instant feedback) and the server (the source of truth). A hidden honeypot field silently drops bot submissions.
+- **Animations:** hero content fades up on load, and sections fade in on scroll using CSS scroll-driven animations (no JS). Browsers that don't support them just show the content.
+- **Fully static:** every route is prerendered at build time, which is why it's fast.
