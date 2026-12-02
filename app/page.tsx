@@ -43,7 +43,7 @@ export default async function Home() {
               <p key={p}>{p}</p>
             ))}
             <h3 className="pt-6 text-sm font-semibold tracking-wide text-zinc-950 uppercase dark:text-zinc-50">
-              Skills &amp; tools
+              Interests &amp; activities
             </h3>
             <ul className="flex flex-wrap gap-2">
               {skills.map((skill) => (

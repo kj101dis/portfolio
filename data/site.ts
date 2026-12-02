@@ -4,12 +4,13 @@
 
 export const site = {
   name: "Kaustubh",
-  tagline: "Developer, designer, and lifelong tinkerer",
+  tagline: "Student, maker, and athlete who's happiest in winter",
   intro:
-    "I build thoughtful, fast, and accessible things for the web. This is my corner of the internet: projects, links, and a way to get in touch.",
+    "I like building things with my hands, competing in Model UN and DECA, and spending as much time as I can on the slopes or in the water. This is where I share what I'm working on.",
   bio: [
-    "I'm a developer who enjoys turning fuzzy ideas into simple, well-crafted software. I care about clean interfaces, good performance, and code that's pleasant to work on.",
-    "When I'm not coding, you'll find me reading, sketching interface ideas, or tinkering with side projects.",
+    "I'm Kaustubh, a student at EHS who loves building things by hand. I enjoy figuring out how things work and turning ideas into something real.",
+    "Outside of class I'm part of Model UN and DECA, where I get to practice public speaking, debate, and thinking like an entrepreneur.",
+    "I stay active with soccer, swimming, badminton, and scuba diving. Winter is my favorite season, mostly because it means skiing.",
   ],
   location: "", // e.g. "Mumbai"; leave "" to hide
   // Production URL, used for metadata, sitemap and Open Graph.
@@ -24,13 +25,14 @@ export const site = {
   photo: null as string | null,
 };
 
+// Shown as tags under "Interests & activities" in the About section.
 export const skills: string[] = [
-  "TypeScript",
-  "React",
-  "Next.js",
-  "Node.js",
-  "Tailwind CSS",
-  "PostgreSQL",
-  "Figma",
-  "Git",
+  "Building things by hand",
+  "Model UN",
+  "DECA",
+  "Soccer",
+  "Swimming",
+  "Scuba diving",
+  "Badminton",
+  "Skiing",
 ];
