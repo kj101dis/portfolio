@@ -1,16 +1,22 @@
 import Image from "next/image";
 import { site, skills } from "@/data/site";
-import { projects } from "@/data/projects";
+import { githubProjects } from "@/data/projects";
+import { getProjects } from "@/lib/github";
+import { external } from "@/lib/external";
 import { links } from "@/data/links";
 import { Section } from "@/components/section";
 import { ButtonLink } from "@/components/button";
 import { ContactForm } from "@/components/contact-form";
 import { icons } from "@/components/icons";
+import { CopyHandle } from "@/components/copy-handle";
 
 const cardClass =
   "rounded-2xl border border-zinc-200 bg-white transition-all hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700";
 
-export default function Home() {
+export default async function Home() {
+  const projects = await getProjects();
+  const githubUrl = `https://github.com/${githubProjects.username}`;
+
   return (
     <>
       {/* Home / hero */}
@@ -79,6 +85,15 @@ export default function Home() {
 
       {/* Projects */}
       <Section id="projects" eyebrow="Projects" title="Things I've built">
+        {projects.length === 0 && (
+          <p className="text-lg">
+            Projects are loading from GitHub. In the meantime, see them on{" "}
+            <a href={githubUrl} className="font-medium text-accent underline-offset-4 hover:underline">
+              my GitHub profile
+            </a>
+            .
+          </p>
+        )}
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
             <li key={project.name} className={`${cardClass} group relative flex flex-col p-6`}>
@@ -115,6 +130,13 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        {projects.length > 0 && (
+          <p className="mt-10">
+            <ButtonLink href={githubUrl} variant="secondary" target="_blank" rel="noopener noreferrer">
+              More on GitHub <icons.arrow className="size-4" />
+            </ButtonLink>
+          </p>
+        )}
       </Section>
 
       {/* Links */}
@@ -122,14 +144,17 @@ export default function Home() {
         <ul className="max-w-xl space-y-3">
           {links.map((link) => {
             const Icon = icons[link.icon];
+            const rowClass = `${cardClass} group flex items-center gap-4 px-5 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`;
+            if (!link.href) {
+              return (
+                <li key={link.label}>
+                  <CopyHandle label={link.label} handle={link.handle ?? ""} icon={link.icon} className={rowClass} />
+                </li>
+              );
+            }
             return (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${cardClass} group flex items-center gap-4 px-5 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
-                >
+              <li key={link.label}>
+                <a href={link.href} {...external(link.href)} className={rowClass}>
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-zinc-700 transition-colors group-hover:text-accent dark:bg-zinc-900 dark:text-zinc-300">
                     <Icon />
                   </span>

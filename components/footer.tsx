@@ -2,6 +2,7 @@ import { cacheLife } from "next/cache";
 import { site } from "@/data/site";
 import { links } from "@/data/links";
 import { icons } from "./icons";
+import { external } from "@/lib/external";
 
 export function Footer() {
   return (
@@ -11,14 +12,13 @@ export function Footer() {
           © <Year /> {site.name}
         </p>
         <ul className="flex items-center gap-1">
-          {links.map((link) => {
+          {links.filter((l) => l.href).map((link) => {
             const Icon = icons[link.icon];
             return (
-              <li key={link.href}>
+              <li key={link.label}>
                 <a
                   href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...external(link.href!)}
                   aria-label={link.label}
                   className="inline-flex size-10 items-center justify-center rounded-full transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
                 >

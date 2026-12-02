@@ -3,7 +3,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  name: "Your Name",
+  name: "Kaustubh",
   tagline: "Developer, designer, and lifelong tinkerer",
   intro:
     "I build thoughtful, fast, and accessible things for the web. This is my corner of the internet: projects, links, and a way to get in touch.",
@@ -11,7 +11,7 @@ export const site = {
     "I'm a developer who enjoys turning fuzzy ideas into simple, well-crafted software. I care about clean interfaces, good performance, and code that's pleasant to work on.",
     "When I'm not coding, you'll find me reading, sketching interface ideas, or tinkering with side projects.",
   ],
-  location: "Your City", // set to "" to hide
+  location: "", // e.g. "Mumbai"; leave "" to hide
   // Production URL, used for metadata, sitemap and Open Graph.
   // On Vercel, set NEXT_PUBLIC_SITE_URL to your custom domain once you have one.
   url:

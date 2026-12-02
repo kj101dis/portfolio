@@ -1,36 +1,21 @@
-// Your projects. Add, remove, or reorder entries here.
-// Set `href` to null for "coming soon" projects.
+// Projects are pulled automatically from your public GitHub repos (see lib/github.ts).
+// Tweak which repos show up here.
 
 export type Project = {
   name: string;
   description: string;
   tech: string[];
-  href: string | null;
+  href: string | null; // null shows a "Soon" badge
 };
 
-export const projects: Project[] = [
-  {
-    name: "Project One",
-    description: "A short, one-sentence description of what this project does and why it matters.",
-    tech: ["Next.js", "TypeScript", "Tailwind"],
-    href: "https://github.com/your-username/project-one",
-  },
-  {
-    name: "Project Two",
-    description: "A tool that solves a specific problem for a specific group of people.",
-    tech: ["React", "Node.js", "PostgreSQL"],
-    href: "https://github.com/your-username/project-two",
-  },
-  {
-    name: "Project Three",
-    description: "An experiment exploring an idea you found interesting.",
-    tech: ["Python", "FastAPI"],
-    href: "https://github.com/your-username/project-three",
-  },
-  {
-    name: "Project Four",
-    description: "Something you're currently building. Coming soon.",
-    tech: ["TypeScript", "Vercel"],
-    href: null,
-  },
-];
+export const githubProjects = {
+  username: "kj101dis",
+  limit: 6,
+  // Repo names to always show first, in this order (e.g. ["my-best-repo"]).
+  featured: [] as string[],
+  // Repo names to hide.
+  exclude: [] as string[],
+};
+
+// Extra projects that aren't on GitHub. Shown after the GitHub ones.
+export const manualProjects: Project[] = [];

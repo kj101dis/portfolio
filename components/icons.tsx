@@ -33,6 +33,32 @@ export const icons = {
       <path d="M4 4l16 16M20 4L4 20" />
     </svg>
   ),
+  instagram: (p: IconProps) => (
+    <svg {...base} {...p}>
+      <rect width="20" height="20" x="2" y="2" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M17.5 6.5h.01" />
+    </svg>
+  ),
+  discord: (p: IconProps) => (
+    <svg {...base} {...p}>
+      <path d="M8 5.5A15 15 0 0 0 4.5 6.6C2.6 9.5 2 12.3 2.2 15.1A15 15 0 0 0 6.7 17.4l1-1.6M16 5.5a15 15 0 0 1 3.5 1.1c1.9 2.9 2.5 5.7 2.3 8.5a15 15 0 0 1-4.5 2.3l-1-1.6" />
+      <path d="M7 15.2c3.2 1.4 6.8 1.4 10 0M7.5 7.4c2.9-.9 6.1-.9 9 0" />
+      <circle cx="9" cy="12" r="1" />
+      <circle cx="15" cy="12" r="1" />
+    </svg>
+  ),
+  copy: (p: IconProps) => (
+    <svg {...base} {...p}>
+      <rect width="14" height="14" x="8" y="8" rx="2" />
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+    </svg>
+  ),
+  check: (p: IconProps) => (
+    <svg {...base} {...p}>
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  ),
   mail: (p: IconProps) => (
     <svg {...base} {...p}>
       <rect width="20" height="16" x="2" y="4" rx="2" />

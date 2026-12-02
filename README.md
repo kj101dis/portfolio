@@ -9,8 +9,19 @@ Everything personal lives in `/data`:
 | File | What it holds |
 | --- | --- |
 | `data/site.ts` | Name, tagline, intro, bio, location, skills, photo |
-| `data/projects.ts` | Project cards (name, description, tech, link or `null` for "Soon") |
-| `data/links.ts` | Social and other links (used in the Links section and footer) |
+| `data/projects.ts` | GitHub username, how many repos to show, which to feature or hide, plus any non-GitHub projects |
+| `data/links.ts` | Social links (Links section + footer). Leave out `href` for a handle like Discord to show a copy button |
+
+### How projects work
+
+Projects are pulled from your public GitHub repos by `lib/github.ts`. It skips forks, archived repos, and your profile-README repo, then shows featured repos first, then the most-starred, then the most recently updated. Each card uses:
+
+- **Name:** the repo name
+- **Description:** the repo's "About" description on GitHub
+- **Tech:** the repo's topics (or its main language)
+- **Link:** the repo's website field if set, otherwise the repo page
+
+To improve a card, edit the repo on GitHub: click the ⚙️ next to **About** and add a description, website, and topics. The site re-fetches at most once an hour. If GitHub can't be reached, it retries within minutes and shows a link to your profile in the meantime.
 
 Other things you might change:
 
@@ -78,7 +89,7 @@ Each message arrives with **Reply-To** set to the sender's email, so you can jus
 3. **Add environment variables:** in the import screen (or later under **Project → Settings → Environment Variables**), add:
    - `RESEND_API_KEY`
    - `CONTACT_TO_EMAIL`
-   - optional: `CONTACT_FROM_EMAIL`, `NEXT_PUBLIC_SITE_URL`
+   - optional: `CONTACT_FROM_EMAIL`, `NEXT_PUBLIC_SITE_URL`, `GITHUB_TOKEN` (a [fine-grained token](https://github.com/settings/personal-access-tokens) with no extra permissions, which raises GitHub's rate limit; not needed for a personal site)
 
    If you add or change variables after the first deploy, redeploy for them to take effect (**Deployments → ⋯ → Redeploy**).
 
@@ -107,6 +118,7 @@ app/
 components/              Header (nav + mobile menu), theme toggle, contact form, etc.
 data/                    ← your content
 lib/contact-schema.ts    zod schema shared by client and server
+lib/github.ts            Fetches and picks your GitHub repos for the Projects section
 ```
 
 ## Notes on a few decisions
@@ -115,4 +127,4 @@ lib/contact-schema.ts    zod schema shared by client and server
 - **Theme:** a tiny inline script applies the saved or system theme before first paint, so there's no flash. The toggle saves an explicit choice to `localStorage`.
 - **Contact form:** uses a Server Action, so it works even before JavaScript loads. The same zod schema validates on the client (instant feedback) and the server (the source of truth). A hidden honeypot field silently drops bot submissions.
 - **Animations:** hero content fades up on load, and sections fade in on scroll using CSS scroll-driven animations (no JS). Browsers that don't support them just show the content.
-- **Fully static:** every route is prerendered at build time, which is why it's fast.
+- **Static, refreshed hourly:** pages are prerendered and served from Vercel's CDN. The home page regenerates in the background at most once an hour to pick up new repos.
