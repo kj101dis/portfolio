@@ -6,7 +6,6 @@ import { external } from "@/lib/external";
 import { links } from "@/data/links";
 import { Section } from "@/components/section";
 import { ButtonLink } from "@/components/button";
-import { ContactForm } from "@/components/contact-form";
 import { icons } from "@/components/icons";
 import { CopyHandle } from "@/components/copy-handle";
 
@@ -20,17 +19,23 @@ export default async function Home() {
   return (
     <>
       {/* Home / hero */}
-      <section aria-labelledby="hero-title" className="mx-auto flex min-h-[calc(100dvh-4rem)] max-w-5xl flex-col justify-center px-6 py-24">
+      <section
+        aria-labelledby="hero-title"
+        className="mx-auto flex min-h-[calc(100dvh-4rem)] max-w-5xl flex-col justify-center px-6 py-24"
+      >
         {site.location && <p className="fade-up text-sm font-medium text-accent">Based in {site.location}</p>}
-        <h1 id="hero-title" className="mt-3 text-5xl font-semibold tracking-tight text-zinc-950 sm:text-6xl dark:text-zinc-50">
+        <h1
+          id="hero-title"
+          className="mt-3 text-5xl font-semibold tracking-tight text-zinc-950 sm:text-6xl dark:text-zinc-50"
+        >
           {site.name}
         </h1>
         <p className="fade-up mt-4 text-xl text-zinc-600 sm:text-2xl dark:text-zinc-400">{site.tagline}</p>
         <p className="fade-up mt-6 max-w-2xl text-lg leading-relaxed">{site.intro}</p>
         <div className="fade-up mt-10 flex flex-wrap gap-3">
           <ButtonLink href="#projects">View Projects</ButtonLink>
-          <ButtonLink href="#contact" variant="secondary">
-            Contact
+          <ButtonLink href="#links" variant="secondary">
+            Find me online
           </ButtonLink>
         </div>
       </section>
@@ -85,58 +90,57 @@ export default async function Home() {
 
       {/* Projects */}
       <Section id="projects" eyebrow="Projects" title="Things I've built">
-        {projects.length === 0 && (
-          <p className="text-lg">
-            Projects are loading from GitHub. In the meantime, see them on{" "}
-            <a href={githubUrl} className="font-medium text-accent underline-offset-4 hover:underline">
-              my GitHub profile
-            </a>
-            .
-          </p>
-        )}
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
-            <li key={project.name} className={`${cardClass} group relative flex flex-col p-6`}>
-              <h3 className="flex items-start justify-between gap-3 text-lg font-semibold text-zinc-950 dark:text-zinc-50">
-                {project.href ? (
-                  // The stretched ::after makes the whole card clickable while keeping one link per card.
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-sm after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
-                  >
-                    {project.name}
-                  </a>
-                ) : (
-                  <span>{project.name}</span>
+            <li key={project.name} className={`${cardClass} group relative flex flex-col overflow-hidden`}>
+              {project.image && (
+                <Image
+                  src={project.image}
+                  alt={`Photo of ${project.name}`}
+                  width={640}
+                  height={400}
+                  sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
+                  className="aspect-[16/10] w-full object-cover"
+                />
+              )}
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="flex items-start justify-between gap-3 text-lg font-semibold text-zinc-950 dark:text-zinc-50">
+                  {project.href ? (
+                    // The stretched ::after makes the whole card clickable while keeping one link per card.
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-sm after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
+                    >
+                      {project.name}
+                    </a>
+                  ) : (
+                    <span>{project.name}</span>
+                  )}
+                  {project.href && (
+                    <icons.arrow className="shrink-0 text-zinc-400 transition-colors group-hover:text-accent" />
+                  )}
+                </h3>
+                <p className="mt-3 flex-1 leading-relaxed">{project.description}</p>
+                {project.tech.length > 0 && (
+                  <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tags">
+                    {project.tech.map((t) => (
+                      <li key={t} className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
                 )}
-                {project.href ? (
-                  <icons.arrow className="shrink-0 text-zinc-400 transition-colors group-hover:text-accent" />
-                ) : (
-                  <span className="shrink-0 rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
-                    Soon
-                  </span>
-                )}
-              </h3>
-              <p className="mt-3 flex-1 leading-relaxed">{project.description}</p>
-              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tech used">
-                {project.tech.map((t) => (
-                  <li key={t} className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                    {t}
-                  </li>
-                ))}
-              </ul>
+              </div>
             </li>
           ))}
         </ul>
-        {projects.length > 0 && (
-          <p className="mt-10">
-            <ButtonLink href={githubUrl} variant="secondary" target="_blank" rel="noopener noreferrer">
-              More on GitHub <icons.arrow className="size-4" />
-            </ButtonLink>
-          </p>
-        )}
+        <p className="mt-10">
+          <ButtonLink href={githubUrl} variant="secondary" target="_blank" rel="noopener noreferrer">
+            More on GitHub <icons.arrow className="size-4" />
+          </ButtonLink>
+        </p>
       </Section>
 
       {/* Links */}
@@ -170,16 +174,6 @@ export default async function Home() {
             );
           })}
         </ul>
-      </Section>
-
-      {/* Contact */}
-      <Section id="contact" eyebrow="Contact" title="Get in touch">
-        <div className="max-w-2xl">
-          <p className="mb-8 text-lg leading-relaxed">
-            Have a question, an idea, or just want to say hi? Send me a message and I&apos;ll reply by email.
-          </p>
-          <ContactForm />
-        </div>
       </Section>
     </>
   );

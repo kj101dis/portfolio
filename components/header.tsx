@@ -11,7 +11,6 @@ const nav = [
   { href: "/#about", label: "About" },
   { href: "/#projects", label: "Projects" },
   { href: "/#links", label: "Links" },
-  { href: "/#contact", label: "Contact" },
 ];
 
 const linkClass =

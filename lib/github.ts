@@ -49,6 +49,10 @@ export function reposToProjects(
 // Cached: fetched at build time, then refreshed at most once an hour on Vercel.
 export async function getProjects(): Promise<Project[]> {
   "use cache";
+  if (!githubProjects.showRepos) {
+    cacheLife("max");
+    return manualProjects;
+  }
   cacheLife("hours");
 
   const { username } = githubProjects;
@@ -63,7 +67,7 @@ export async function getProjects(): Promise<Project[]> {
     });
     if (!res.ok) throw new Error(`GitHub API responded ${res.status}`);
     const repos = (await res.json()) as Repo[];
-    return [...reposToProjects(repos, githubProjects), ...manualProjects];
+    return [...manualProjects, ...reposToProjects(repos, githubProjects)];
   } catch (err) {
     console.error("Could not load GitHub projects:", err);
     cacheLife("minutes"); // retry soon instead of caching the failure for an hour
